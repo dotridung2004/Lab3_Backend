@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
-
+use Illuminate\Support\Facades\Cache;
 class ProductController extends Controller
 {
     /**
@@ -49,7 +49,7 @@ class ProductController extends Controller
         ]);
 
         $product = Product::create($request->only(['name', 'price', 'description', 'category_id']));
-
+        Cache::forget('products');
         // Trả về dữ liệu product vừa tạo kèm thông tin category
         $product->load('category');
 
@@ -62,7 +62,6 @@ class ProductController extends Controller
     public function show(Product $product)
     {
         $product->load('category');
-
         return response()->json($product, 200);
     }
 
@@ -96,7 +95,7 @@ class ProductController extends Controller
 
         $product->update($request->only(['name', 'price', 'description', 'category_id']));
         $product->load('category');
-
+        Cache::forget('products');
         return response()->json($product, 200);
     }
 
@@ -106,7 +105,7 @@ class ProductController extends Controller
     public function destroy(Product $product)
     {
         $product->delete();
-
+        Cache::forget('products');
         return response()->json(null, 204);
     }
 }

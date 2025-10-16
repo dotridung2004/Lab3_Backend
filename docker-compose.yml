@@ -45,7 +45,14 @@ services:
       - "3307:3306" # Map port 3307 của máy host vào port 3306 của container
     networks:
       - app-network
-
+  redis:
+    image: redis:alpine
+    container_name: redis
+    restart: unless-stopped
+    ports:
+    - "6379:6379"
+    networks:
+    - app-network
 networks:
   app-network:
     driver: bridge
